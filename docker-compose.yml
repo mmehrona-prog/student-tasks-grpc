@@ -1,0 +1,26 @@
+version: '3.9'
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+
+    container_name: sqlserver
+
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "YourStrong123Password"
+
+    ports:
+      - "1433:1433"
+
+  app:
+    build: .
+
+    container_name: student-tasks-app
+
+    ports:
+      - "50051:50051"
+
+    depends_on:
+      - sqlserver

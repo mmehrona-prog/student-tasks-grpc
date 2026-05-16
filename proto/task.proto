@@ -1,0 +1,46 @@
+syntax = "proto3";
+
+package task;
+
+option go_package = "./genproto";
+
+service TaskService {
+  rpc CreateTask(CreateTaskRequest) returns (TaskResponse);
+  rpc GetTask(GetTaskRequest) returns (TaskResponse);
+  rpc GetAllTasks(Empty) returns (TaskList);
+  rpc DeleteTask(GetTaskRequest) returns (MessageResponse);
+  rpc UpdateTaskStatus(UpdateTaskStatusRequest) returns (MessageResponse); // Добавлено
+}
+
+message Empty {}
+
+message CreateTaskRequest {
+  string title = 1;
+  string description = 2;
+}
+
+message GetTaskRequest {
+  int32 id = 1;
+}
+
+// Новая структура запроса для обновления статуса
+message UpdateTaskStatusRequest {
+  int32 id = 1;
+  string status = 2;
+}
+
+message TaskResponse {
+  int32 id = 1;
+  string title = 2;
+  string description = 3;
+  string status = 4;
+  string created_at = 5;
+}
+
+message TaskList {
+  repeated TaskResponse tasks = 1;
+}
+
+message MessageResponse {
+  string message = 1;
+}

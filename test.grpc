@@ -1,0 +1,33 @@
+### 1. Тест метода CreateTask (Создание задачи)
+proto/task.proto
+localhost:50051/task.TaskService/CreateTask
+{
+  "title": "Learn Go",
+  "description": "Study gRPC"
+}
+
+### 2. Тест метода GetTask (Получение задачи)
+proto/task.proto
+localhost:50051/task.TaskService/GetTask
+{
+  "id": 1
+}
+
+### 3. Тест метода GetAllTasks (Получение списка)
+proto/task.proto
+localhost:50051/task.TaskService/GetAllTasks
+{}
+
+### 4. Тест метода UpdateTaskStatus (Изменение статуса)
+proto/task.proto
+localhost:50051/task.TaskService/UpdateTaskStatus
+{
+  "id": 1
+}
+
+### 5. Тест метода DeleteTask (Удаление)
+proto/task.proto
+localhost:50051/task.TaskService/DeleteTask
+{
+  "id": 1
+}
